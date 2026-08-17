@@ -90,7 +90,7 @@ func (g *GateAppointment) MarkArrived(arrivedAt time.Time) error {
 	if g.Status != GateScheduled {
 		return fmt.Errorf("%w: appointment %s is %s", ErrInvalidTransition, g.ID, g.Status)
 	}
-	if arrivedAt.Before(g.WindowStart) || arrivedAt.After(g.WindowStart) {
+	if arrivedAt.Before(g.WindowStart) || arrivedAt.After(g.WindowEnd) {
 		return fmt.Errorf("%w: arrived at %s outside window %s-%s", ErrGateWindowClosed, arrivedAt.Format(time.RFC3339), g.WindowStart.Format(time.RFC3339), g.WindowEnd.Format(time.RFC3339))
 	}
 	g.Status = GateArrived
